@@ -78,22 +78,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
     box-shadow: inset 0 0 120px rgba(0, 0, 0, .9);
 }
 
-/* ---------- On-screen display ---------- */
-
-.osd {
-    position: absolute;
-    z-index: 30;
-    font-size: 28px;
-    line-height: 1;
-    text-shadow: var(--rgb-split);
-    pointer-events: none;
-}
-.osd-tl { top: 32px; left: 40px; }
-.osd-tr { top: 32px; right: 40px; text-align: right; display: flex; flex-direction: column; gap: 4px; }
-.osd-bl { bottom: 32px; left: 40px; }
-.osd-br { bottom: 32px; right: 40px; text-align: right; display: flex; flex-direction: column; gap: 4px; }
-.osd-small { font-size: 20px; opacity: .85; }
-
 .osd-button {
     background: rgba(0, 0, 0, .55);
     border: 2px solid rgba(242, 242, 242, .65);
@@ -217,7 +201,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; }
 .osd-links a { text-decoration: none; text-shadow: var(--rgb-split); background: rgba(0, 0, 0, .6); padding: 0 8px; }
 .osd-links a:hover, .osd-links a:focus-visible { background: var(--white); color: var(--black); text-shadow: none; outline: none; }
 
-.now-playing { font-size: 22px; text-transform: uppercase; align-self: flex-start; background: rgba(0, 0, 0, .6); padding: 0 8px; }
 
 /* darken the side of the picture the text sits on */
 body[data-page="home"] .tv-content { background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .15) 55%, transparent 75%); }
@@ -355,11 +338,6 @@ body[data-page="photography"] .tv-content { display: flex; flex-direction: colum
     .tv { inset: 0; border-radius: 0; }
     :root { --pad-top: 72px; --pad-bottom: 92px; }
 
-    .osd { font-size: 22px; }
-    .osd-small { font-size: 16px; }
-    .osd-tl, .osd-tr { top: 16px; }
-    .osd-tl { left: 16px; } .osd-tr { right: 16px; }
-    .osd-bl, .osd-br { display: none; }
 
     .remote { bottom: max(16px, env(safe-area-inset-bottom)); gap: 4px; }
     .rc { font-size: 19px; padding: 4px 9px; }

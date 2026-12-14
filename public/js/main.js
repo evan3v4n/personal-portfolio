@@ -155,30 +155,7 @@
 
     function preload(src) { if (src && src !== 'bars') loadImage(src).catch(() => {}); }
 
-    // ======================================================================
-    // On-screen display
-    // ======================================================================
-    const osdMode = $('#osdMode');
-    const PLAY = '<span class="blink">&#9654;</span> PLAY';
-    let modeTimer = 0;
-    function flashMode(html, ms = 900) {
-        osdMode.innerHTML = html;
-        clearTimeout(modeTimer);
-        modeTimer = setTimeout(() => { osdMode.innerHTML = PLAY; }, ms);
-    }
-
-    // the tape counter keeps running across pages, like one long tape
-    let tapeStart = +sessionStorage.getItem('vhs-tape-start');
-    if (!tapeStart) { tapeStart = Date.now(); sessionStorage.setItem('vhs-tape-start', tapeStart); }
-    const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
     const pad = n => String(n).padStart(2, '0');
-    function tickOsd() {
-        const s = Math.floor((Date.now() - tapeStart) / 1000);
-        $('#osdCounter').textContent = `SP  ${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-        const d = new Date();
-        $('#osdDate').textContent = `${MONTHS[d.getMonth()]}.${pad(d.getDate())} ${d.getFullYear()}`;
-        $('#osdClock').textContent = `${d.getHours() % 12 || 12}:${pad(d.getMinutes())}${d.getHours() < 12 ? 'AM' : 'PM'}`;
-    }
 
     // ======================================================================
     // Channel changes: static between pages
@@ -190,7 +167,6 @@
         if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
         e.preventDefault();
         closeMenu(false);
-        flashMode('&#9654;&#9654; CH', 2000);
         burst(1);
         setTimeout(() => { location.href = url.href; }, reduce ? 0 : 280);
     });
@@ -264,7 +240,6 @@
         touch = null;
     }, { passive: true });
 
-    const REW = '&#9664;&#9664; REW', FF = '&#9654;&#9654; FF';
 
     // ----------------------------------------------------------------------
     // CH 01 — home: the ident plays over a reel of favourite frames
@@ -278,16 +253,14 @@
             const j = 1 + Math.floor(Math.random() * k);
             [items[k], items[j]] = [items[j], items[k]];
         }
-        const label = $('#nowPlaying');
-        let i = 0, idle = 0;
+            let i = 0, idle = 0;
         function show(n, quiet) {
             i = (n + items.length) % items.length;
             setPicture(items[i].dataset.src, { fit: 'cover', burst: quiet ? .3 : .22 });
-            label.textContent = items[i].dataset.title.toUpperCase();
             preload(items[(i + 1) % items.length].dataset.src);
         }
-        channel.ff = () => { idle = 0; flashMode(FF); show(i + 1); };
-        channel.rew = () => { idle = 0; flashMode(REW); show(i - 1); };
+        channel.ff = () => { idle = 0; show(i + 1); };
+        channel.rew = () => { idle = 0; show(i - 1); };
         if (!reduce) setInterval(() => { if (++idle >= 3 && menu.hidden) { idle = 0; show(i + 1, true); } }, 3000);
         show(0);
     }
@@ -328,8 +301,8 @@
         toggle.addEventListener('click', () => setIndex(!index.classList.contains('open')));
         buttons.forEach((b, k) => b.addEventListener('click', () => { show(k); setIndex(false); }));
 
-        channel.ff = () => { flashMode(FF); show(i + 1); };
-        channel.rew = () => { flashMode(REW); show(i - 1); };
+        channel.ff = () => show(i + 1);
+        channel.rew = () => show(i - 1);
         channel.escape = () => { if (index.classList.contains('open')) setIndex(false); };
         channel.key = e => {
             if (e.key === 'i' || e.key === 'I') { setIndex(!index.classList.contains('open')); return true; }
@@ -377,7 +350,6 @@
             panel.hidden = false;
             panel.scrollTop = 0;
             burst(.2);
-            flashMode('&#9654; WATCH', 1200);
             $('.detail-close', panel).focus();
         }
         function closeDetail() {
@@ -412,7 +384,6 @@
     // ======================================================================
     resize();
     addEventListener('resize', resize);
-    tickOsd(); setInterval(tickOsd, 1000);
     if (page === 'photography') initPhotography();
     else if (page === 'projects') initProjects();
     else initHome();

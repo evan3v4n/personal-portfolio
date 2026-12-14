@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
-    <link rel="stylesheet" href="/css/styles.css?v=vhs5">
+    <link rel="stylesheet" href="/css/styles.css?v=vhs6">
 </head>
 <body data-page="{{.CurrentPage}}">
     <div class="tv" id="tv">
@@ -23,18 +23,11 @@
 
         {{template "nav" .}}
 
-        <div class="osd osd-tl" aria-hidden="true"><span id="osdMode"><span class="blink">&#9654;</span> PLAY</span></div>
-        <div class="osd osd-tr" aria-hidden="true">
-            <span id="osdChannel">{{if eq .CurrentPage "photography"}}CH 02{{else if eq .CurrentPage "projects"}}CH 03{{else}}CH 01{{end}}</span>
-            <span class="osd-small">{{if eq .CurrentPage "photography"}}PHOTOGRAPHY{{else if eq .CurrentPage "projects"}}PROJECTS{{else}}EVAN SCOTT{{end}}</span>
-        </div>
-        <div class="osd osd-bl" id="osdCounter" aria-hidden="true">SP &nbsp;0:00:00</div>
-        <div class="osd osd-br" aria-hidden="true"><span id="osdDate"></span><span id="osdClock"></span></div>
 
         <div class="scanlines" aria-hidden="true"></div>
         <div class="vignette" aria-hidden="true"></div>
     </div>
 
-    <script src="/js/main.js?v=vhs5"></script>
+    <script src="/js/main.js?v=vhs6"></script>
 </body>
 </html>
