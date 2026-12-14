@@ -1,19 +1,22 @@
 {{ define "content" }}
-<section class="photography-intro">
-    <h2 class="section-title">> Photography</h2>
-    <p class="section-description">
-        Here are some of my favorite photos I've taken.
-    </p>
-</section>
+<h1 class="sr-only">Photography</h1>
 
-<div class="photo-grid justified">
-    {{range .Photos}}
-    <div class="photo-item" style="--ar: {{printf "%.4f" .Aspect}}">
-        <img src="{{.URL}}" alt="{{.Description}}" loading="lazy" decoding="async">
-        <div class="photo-overlay">
-            <span class="photo-name">{{.Description}}</span>
-        </div>
-    </div>
-    {{end}}
-</div>
-{{ end }} 
+<p class="cc cc-caption" aria-live="polite"><span id="photoCaption">LOADING TAPE&hellip;</span></p>
+
+<button class="index-toggle osd-button" id="indexToggle" aria-expanded="false" aria-controls="tapeIndex">&#9636; TAPE INDEX</button>
+
+<section class="tape-index" id="tapeIndex" aria-label="All photographs">
+    <h2 class="index-title rgb">TAPE INDEX &mdash; {{len .Photos}} FRAMES</h2>
+    <ol class="playlist index-grid">
+        {{range $i, $p := .Photos}}
+        <li data-src="{{$p.URL}}" data-title="{{$p.Description}}" data-date="{{$p.ModTime.Format "2006.01.02"}}">
+            <button class="index-item" type="button">
+                <span class="index-thumb"><img src="{{$p.URL}}" alt="{{$p.Description}}" loading="lazy" decoding="async"></span>
+                <span class="index-meta"><span>FR {{printf "%02d" $i}}</span><span>{{$p.ModTime.Format "06.01.02"}}</span></span>
+                <span class="index-name">{{$p.Description}}</span>
+            </button>
+        </li>
+        {{end}}
+    </ol>
+</section>
+{{ end }}

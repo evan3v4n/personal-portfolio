@@ -1,15 +1,22 @@
 {{ define "nav" }}
-<nav class="navigation">
-    <button class="mobile-menu-button" aria-label="Toggle navigation menu">
-        <i class="fas fa-bars"></i>
-    </button>
-    <div class="nav-links">
-        <a href="/" class="nav-link {{if eq .CurrentPage "home"}}active{{end}}">/ home</a>
-        <a href="/photography" class="nav-link {{if eq .CurrentPage "photography"}}active{{end}}">/ photography</a>
-        <a href="/projects" class="nav-link {{if eq .CurrentPage "projects"}}active{{end}}">/ projects</a>
-        <!-- <a href="/hobbies" class="nav-link {{if eq .CurrentPage "hobbies"}}active{{end}}">/ hobbies</a> -->
-        <!-- <a href="/about" class="nav-link {{if eq .CurrentPage "about"}}active{{end}}">/ about</a> -->
-    </div>
+<nav class="remote" aria-label="Remote control">
+    <button class="rc rc-rew" id="rcRew" aria-label="Previous">&#9664;&#9664;</button>
+    <a class="rc" href="{{if eq .CurrentPage "photography"}}/{{else if eq .CurrentPage "projects"}}/photography{{else}}/projects{{end}}" aria-label="Channel down">CH&nbsp;&#9660;</a>
+    <button class="rc rc-menu" id="rcMenu" aria-expanded="false" aria-controls="vcrMenu">MENU</button>
+    <a class="rc" href="{{if eq .CurrentPage "photography"}}/projects{{else if eq .CurrentPage "projects"}}/{{else}}/photography{{end}}" aria-label="Channel up">CH&nbsp;&#9650;</a>
+    <button class="rc rc-ff" id="rcFf" aria-label="Next">&#9654;&#9654;</button>
 </nav>
-<script src="/js/navigation.js"></script>
-{{ end }} 
+
+<div class="vcr-menu" id="vcrMenu" role="dialog" aria-modal="true" aria-label="Main menu" hidden>
+    <h2>&#9632; MAIN MENU</h2>
+    <ol class="vcr-list">
+        <li><a href="/"{{if eq .CurrentPage "home"}} aria-current="page"{{end}}>1. HOME</a></li>
+        <li><a href="/photography"{{if eq .CurrentPage "photography"}} aria-current="page"{{end}}>2. PHOTOGRAPHY</a></li>
+        <li><a href="/projects"{{if eq .CurrentPage "projects"}} aria-current="page"{{end}}>3. PROJECTS</a></li>
+        <li><a href="https://github.com/evan3v4n" target="_blank" rel="noopener noreferrer">4. GITHUB &#8599;</a></li>
+        <li><a href="https://linkedin.com/in/evan-cs" target="_blank" rel="noopener noreferrer">5. LINKEDIN &#8599;</a></li>
+        <li><button type="button" class="vcr-exit">6. EXIT</button></li>
+    </ol>
+    <p class="vcr-hint">&#9650;&#9660; SELECT &nbsp; ENTER: OK &nbsp; M / ESC: EXIT</p>
+</div>
+{{ end }}

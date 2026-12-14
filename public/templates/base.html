@@ -2,80 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>{{.Title}}</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="/static/css/projects.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta name="description" content="Evan Scott: software developer and photographer in Toronto.">
+    <meta name="theme-color" content="#000000">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+    <link rel="stylesheet" href="/css/styles.css?v=vhs5">
 </head>
-<body>
-    <!-- Debug Info -->
-    <div style="display: none;">
-        Current Page: {{.CurrentPage}}
-        Photos Count: {{len .Photos}}
+<body data-page="{{.CurrentPage}}">
+    <div class="tv" id="tv">
+        <!-- the picture: photos played back through the VHS renderer -->
+        <canvas class="vhs-screen" id="vhsScreen" aria-hidden="true"></canvas>
+        <canvas class="vhs-noise" id="vhsNoise" aria-hidden="true"></canvas>
+
+        <main class="tv-content" id="content">
+            {{template "content" .}}
+        </main>
+
+        {{template "nav" .}}
+
+        <div class="osd osd-tl" aria-hidden="true"><span id="osdMode"><span class="blink">&#9654;</span> PLAY</span></div>
+        <div class="osd osd-tr" aria-hidden="true">
+            <span id="osdChannel">{{if eq .CurrentPage "photography"}}CH 02{{else if eq .CurrentPage "projects"}}CH 03{{else}}CH 01{{end}}</span>
+            <span class="osd-small">{{if eq .CurrentPage "photography"}}PHOTOGRAPHY{{else if eq .CurrentPage "projects"}}PROJECTS{{else}}EVAN SCOTT{{end}}</span>
+        </div>
+        <div class="osd osd-bl" id="osdCounter" aria-hidden="true">SP &nbsp;0:00:00</div>
+        <div class="osd osd-br" aria-hidden="true"><span id="osdDate"></span><span id="osdClock"></span></div>
+
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
     </div>
 
-    <div class="status-bar">
-        <div class="status-line">
-            <span>{{.RequestInfo.Protocol}} 200 OK</span>
-            <span>Last-Modified: {{.RequestInfo.LastModified}}</span>
-            <span>Content-Length: {{.RequestInfo.ContentLength}}</span>
-            <span>Content-Type: {{.RequestInfo.ContentType}}</span>
-            <span>Date: {{.RequestInfo.Date}}</span>
-        </div>
-        <div class="request-line">
-            <span class="request-method">{{.RequestInfo.Method}}</span>
-            <span class="request-url">{{if eq .RequestInfo.URL "/"}}https://evancs.ca/{{else}}https://evancs.ca{{.RequestInfo.URL}}{{end}}</span>
-            <span class="request-version">{{.RequestInfo.Protocol}}</span>
-            <span>Host: {{.RequestInfo.Host}}</span>
-            <span>Accept: application/json</span>
-            <span>User-Agent: {{.RequestInfo.UserAgent}}</span>
-        </div>
-    </div>
-
-    {{template "nav" .}}
-
-    <main>
-        {{template "content" .}}
-    </main>
-
-    <!-- Image Modal -->
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()" title="Close image">
-                <i class="fas fa-times"></i>
-            </button>
-            <img class="modal-image" id="modalImage" src="" alt="Modal Image">
-        </div>
-    </div>
-
-    <!-- Project Modal -->
-    <div id="projectModal" class="modal">
-        <div class="modal-content project-modal-content">
-            <div class="terminal-header">
-                <button class="modal-close" title="Close terminal"></button>
-            </div>
-            <div class="project-modal-header">
-                <h2 class="modal-title"></h2>
-            </div>
-            <div class="project-modal-body">
-                <div class="project-modal-details">
-                    <div class="modal-tech"></div>
-                    <p class="modal-description"></p>
-                </div>
-                <div class="project-modal-image">
-                    <img class="modal-image" src="" alt="">
-                </div>
-                <div class="modal-links"></div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Debug function to check if JavaScript is loaded
-        console.log('Base template JavaScript loaded');
-    </script>
-    <script src="/js/main.js"></script>
+    <script src="/js/main.js?v=vhs5"></script>
 </body>
-</html> 
+</html>

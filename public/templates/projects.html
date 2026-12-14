@@ -1,35 +1,17 @@
 {{ define "content" }}
-<section class="projects-intro">
-    <h2 class="section-title">> Projects</h2>
-</section>
-
-<div class="project-list">
-    <article class="project-tile" tabindex="0" role="button" aria-label="Open Concurrent HTTP Server details">
-        <div class="window-bar" aria-hidden="true">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="window-title">~/projects/concurrent-http-server</span>
-        </div>
-        <figure class="project-shot">
-            <img src="/images/projects/concurrent-http-server.png" alt="Dashboard of the concurrent HTTP server showing worker pool activity" loading="lazy">
-        </figure>
-        <div class="project-body">
-            <h3 class="project-name">Concurrent HTTP Server</h3>
-            <ul class="tech-tags"><li>Go</li><li>React</li><li>TypeScript</li><li>SSE</li></ul>
-            <p>
-                A concurrent Go HTTP server with a configurable worker-goroutine pool,
-                buffered request queue, backpressure, asynchronous logging and graceful
-                shutdown, plus a React/TypeScript dashboard for real-time monitoring over
-                server-sent events.
-            </p>
-            <span class="more-hint">click for details &rarr;</span>
-        </div>
-
-        <div class="pd-source" hidden>
-            <div class="pd-images">
-                <img src="/images/projects/concurrent-http-server.png" alt="Dashboard: queue depth, worker pool status and live job feed">
-                <div class="pd-placeholder">more screenshots coming soon</div>
-            </div>
-            <div class="pd-text">
+<section class="guide">
+    <h1 class="guide-title rgb">PROGRAM GUIDE</h1>
+    <p class="guide-hint">&#9650;&#9660; SELECT &nbsp; ENTER / CLICK: WATCH</p>
+    <ol class="programs">
+    <li class="program" data-picture="/images/projects/concurrent-http-server.png">
+        <button class="program-row" type="button" aria-haspopup="dialog">
+            <span class="program-no">01</span>
+            <span class="program-name">Concurrent HTTP Server</span>
+            <span class="program-tags">SYSTEMS &middot; Go / React / TypeScript / SSE</span>
+        </button>
+        <p class="program-summary">A concurrent Go HTTP server with a configurable worker-goroutine pool, buffered request queue, backpressure, asynchronous logging and graceful shutdown, plus a React/TypeScript dashboard for real-time monitoring over server-sent events.</p>
+        <div class="program-detail" hidden>
+                <figure class="detail-shot"><img src="/images/projects/concurrent-http-server.png" alt="Dashboard of the concurrent HTTP server showing worker pool activity" loading="lazy"></figure>
                 <p>
                     A reference implementation of the worker-pool pattern in Go. Incoming HTTP
                     requests are wrapped into tasks and pushed onto a buffered channel; a fixed
@@ -55,39 +37,20 @@
                 </ul>
                 <h4>Request flow</h4>
                 <pre>request -> middleware (log) -> queue -> worker -> response
-                                  \-> log channel -> log writer -> logs.txt
-                                  \-> SSE broadcast -> dashboard</pre>
-            </div>
-            <div class="pd-links">
-                <a href="https://go-http-server.fly.dev/" target="_blank" rel="noopener noreferrer">Live demo</a>
-                <a href="https://github.com/evan3v4n/Go-HTTP" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+                      \-> log channel -> log writer -> logs.txt
+                      \-> SSE broadcast -> dashboard</pre>
+                <p class="detail-links"><a href="https://go-http-server.fly.dev/" target="_blank" rel="noopener noreferrer">&#9654; LIVE DEMO &#8599;</a> <a href="https://github.com/evan3v4n/Go-HTTP" target="_blank" rel="noopener noreferrer">&#9654; GITHUB &#8599;</a></p>
         </div>
-    </article>
-
-    <article class="project-tile" tabindex="0" role="button" aria-label="Open Persistent Latent-State LLM details">
-        <div class="window-bar" aria-hidden="true">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="window-title">~/projects/persistent-latent-state-llm</span>
-        </div>
-        <div class="project-shot placeholder"><span>screenshot coming soon</span></div>
-        <div class="project-body">
-            <h3 class="project-name">Persistent Latent-State LLM</h3>
-            <ul class="tech-tags"><li>Python</li><li>MLX</li><li>PyTorch</li></ul>
-            <p>
-                An experimental transformer architecture with a recurrent latent state
-                that persists across inference calls, enabling non-tokenized memory and
-                iterative latent reasoning. I evaluated information persistence,
-                self-modeling, and affect-like modulation of model behavior.
-            </p>
-            <span class="more-hint">click for details &rarr;</span>
-        </div>
-
-        <div class="pd-source" hidden>
-            <div class="pd-images">
-                <div class="pd-placeholder">screenshots coming soon</div>
-            </div>
-            <div class="pd-text">
+    </li>
+    <li class="program" data-picture="bars">
+        <button class="program-row" type="button" aria-haspopup="dialog">
+            <span class="program-no">02</span>
+            <span class="program-name">Persistent Latent-State LLM</span>
+            <span class="program-tags">RESEARCH &middot; Python / MLX / PyTorch</span>
+        </button>
+        <p class="program-summary">An experimental transformer architecture with a recurrent latent state that persists across inference calls, enabling non-tokenized memory and iterative latent reasoning. I evaluated information persistence, self-modeling, and affect-like modulation of model behavior.</p>
+        <div class="program-detail" hidden>
+                <p class="no-signal">&#9632; NO SIGNAL &mdash; SCREENSHOTS COMING SOON</p>
                 <p>
                     The question: can a language model carry a memory from one conversation to
                     the next in a single number, with no text? After an interaction, a small
@@ -110,36 +73,18 @@
                     <li>The larger model passes all 9 persistence checks; the smaller passes 7 of 9</li>
                     <li>Learned four-code memory: 100% held-out recall against 25% chance</li>
                 </ul>
-            </div>
-            <div class="pd-links">
-                <a href="https://github.com/evan3v4n/latent-relay" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
+                <p class="detail-links"><a href="https://github.com/evan3v4n/latent-relay" target="_blank" rel="noopener noreferrer">&#9654; GITHUB &#8599;</a></p>
         </div>
-    </article>
-
-    <article class="project-tile" tabindex="0" role="button" aria-label="Open GPU Artificial Life Simulator details">
-        <div class="window-bar" aria-hidden="true">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="window-title">~/projects/gpu-artificial-life</span>
-        </div>
-        <div class="project-shot placeholder"><span>screenshot coming soon</span></div>
-        <div class="project-body">
-            <h3 class="project-name">GPU Artificial Life Simulator</h3>
-            <ul class="tech-tags"><li>Rust</li><li>wgpu</li><li>WGSL</li></ul>
-            <p>
-                A GPU-accelerated artificial-life simulator supporting thousands of
-                autonomous neural agents, with compute-shader inference, spatial
-                partitioning, genetic evolution and NEAT-based topology evolution for
-                emergent ecosystem simulation.
-            </p>
-            <span class="more-hint">click for details &rarr;</span>
-        </div>
-
-        <div class="pd-source" hidden>
-            <div class="pd-images">
-                <div class="pd-placeholder">screenshots coming soon</div>
-            </div>
-            <div class="pd-text">
+    </li>
+    <li class="program" data-picture="bars">
+        <button class="program-row" type="button" aria-haspopup="dialog">
+            <span class="program-no">03</span>
+            <span class="program-name">GPU Artificial Life Simulator</span>
+            <span class="program-tags">SIMULATION &middot; Rust / wgpu / WGSL</span>
+        </button>
+        <p class="program-summary">A GPU-accelerated artificial-life simulator supporting thousands of autonomous neural agents, with compute-shader inference, spatial partitioning, genetic evolution and NEAT-based topology evolution for emergent ecosystem simulation.</p>
+        <div class="program-detail" hidden>
+                <p class="no-signal">&#9632; NO SIGNAL &mdash; SCREENSHOTS COMING SOON</p>
                 <p>
                     A simulation of a small ecosystem in which thousands of agents act on their
                     own, each controlled by a neural network. The simulation runs on the GPU
@@ -155,21 +100,18 @@
                     <li>NEAT-based evolution of network topology, not just weights</li>
                     <li>Written in Rust</li>
                 </ul>
-            </div>
         </div>
-    </article>
-</div>
+    </li>
+    </ol>
+</section>
 
-<div id="pdModal" class="pd-modal" role="dialog" aria-modal="true" aria-labelledby="pdTitle" hidden>
-    <div class="pd-panel">
-        <button class="pd-close" aria-label="Close details"><i class="fas fa-times"></i></button>
-        <h3 id="pdTitle" class="pd-title"></h3>
-        <ul class="tech-tags pd-tags"></ul>
-        <div class="pd-gallery"></div>
-        <div class="pd-content"></div>
-        <div class="pd-footer"></div>
+<div class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="detail-inner">
+        <button class="detail-close osd-button" type="button">&#9664; BACK</button>
+        <p class="detail-no" id="detailNo"></p>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <p class="detail-tags" id="detailTags"></p>
+        <div class="detail-body" id="detailBody"></div>
     </div>
 </div>
-
-<script src="/js/projects.js"></script>
 {{ end }}
